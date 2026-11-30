@@ -18,28 +18,60 @@ function initNavbar() {
   const navbar = document.getElementById('navbar');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-
-  const heroSection = document.getElementById('home');
   const bottomStrip = document.getElementById('bottomBookingStrip');
 
-  // Sticky shadow on scroll & toggle bottom booking strip
+  let lastScrollY = window.scrollY;
+  let scrollIdleTimer = null;
+
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
+    const currentScrollY = window.scrollY;
+
+    // Sticky shadow class
+    if (currentScrollY > 20) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
     highlightActiveNavLink();
 
-    // Show bottom booking strip when scrolled past the hero section
-    if (heroSection && bottomStrip) {
-      const heroThreshold = heroSection.offsetTop + heroSection.offsetHeight - 120;
-      if (window.scrollY > heroThreshold) {
-        bottomStrip.classList.add('visible');
-      } else {
-        bottomStrip.classList.remove('visible');
+    // Don't auto-hide navbar while mobile drawer menu is open
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      return;
+    }
+
+    // At the very top of page (hero start)
+    if (currentScrollY <= 80) {
+      navbar.classList.remove('nav-hidden');
+      if (bottomStrip) bottomStrip.classList.remove('visible');
+    } else {
+      const scrollDiff = currentScrollY - lastScrollY;
+
+      // Check direction with 4px threshold
+      if (scrollDiff > 4) {
+        // SCROLLING DOWN:
+        // 1. Hide top navbar above the view area
+        navbar.classList.add('nav-hidden');
+        // 2. Bring back bottom strip
+        if (bottomStrip) bottomStrip.classList.add('visible');
+      } else if (scrollDiff < -4) {
+        // SCROLLING UP:
+        // 1. Bring back top navbar
+        navbar.classList.remove('nav-hidden');
+        // 2. Remove bottom strip
+        if (bottomStrip) bottomStrip.classList.remove('visible');
       }
     }
+
+    lastScrollY = currentScrollY;
+
+    // "when we are not scrolling hide both"
+    clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+      if (window.scrollY > 80 && !(mobileDrawer && mobileDrawer.classList.contains('open'))) {
+        navbar.classList.add('nav-hidden');
+        if (bottomStrip) bottomStrip.classList.remove('visible');
+      }
+    }, 1800);
   }, { passive: true });
 
   // Mobile menu toggle
@@ -47,6 +79,9 @@ function initNavbar() {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = mobileDrawer.classList.toggle('open');
       mobileMenuBtn.setAttribute('aria-expanded', isOpen);
+      if (isOpen) {
+        navbar.classList.remove('nav-hidden');
+      }
     });
   }
 }
