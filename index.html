@@ -94,23 +94,27 @@
   </header>
 
   <main>
-    <!-- HERO SECTION (PREMIUM SAAS CENTERED LAYOUT) -->
+    <!-- HERO SECTION -->
     <section class="hero-section" id="home">
-      <div class="container hero-centered-container">
-        <!-- Center: Pill, Massive Headline, CTAs, Trust Row -->
-        <div class="hero-content hero-content-center">
+      <div class="container hero-grid">
+        <!-- Left: Copy & CTAs -->
+        <div class="hero-content">
           <div class="hero-pill">
             <span class="pill-dot"></span>
             <span>Sector 14, Panchkula • 24/7 Emergency Veterinary Care</span>
           </div>
 
-          <h1 class="hero-headline hero-headline-saas">
+          <h1 class="hero-headline">
             Healthy Pets.<br>
             <span class="hero-gradient-text">Happier Lives.</span>
           </h1>
 
-          <div class="hero-cta-group hero-cta-center">
-            <button type="button" class="btn btn-primary btn-lg hero-btn-glow" onclick="openBookingModal()">
+          <p class="hero-description">
+            Dedicated veterinary hospital providing unhurried preventive wellness, 24/7 emergency critical care, surgeries, in-house lab diagnostics, and calm visits for dogs and cats across Panchkula &amp; the Tricity.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-primary btn-lg" onclick="openBookingModal()">
               <span>Book an Appointment</span>
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
@@ -120,7 +124,7 @@
           </div>
 
           <!-- Quick Trust Bullets -->
-          <div class="hero-trust-row hero-trust-center">
+          <div class="hero-trust-row">
             <div class="trust-badge-item">
               <span class="check-icon"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg></span>
               <span>Open 24 Hours</span>
@@ -136,13 +140,13 @@
           </div>
         </div>
 
-        <!-- Center Below: Interactive Magnetic Pet Portrait Card -->
-        <div class="hero-visual-wrap hero-visual-center">
-          <div class="magnetic-card magnetic-card-saas" id="heroMagneticCard">
+        <!-- Right: Interactive Magnetic Pet Portrait Card -->
+        <div class="hero-visual-wrap">
+          <div class="magnetic-card" id="heroMagneticCard">
             <!-- Ambient Glow -->
             <div class="card-glow"></div>
 
-            <div class="card-photo-container card-photo-saas">
+            <div class="card-photo-container">
               <img
                 src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=80"
                 alt="Happy, healthy golden dog being cared for"
@@ -156,7 +160,7 @@
               <div class="stat-icon-wrap bg-green">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
-              <div>
+              <div class="stat-content">
                 <p class="stat-number">24/7 Available</p>
                 <p class="stat-label">Midnight Care Ready</p>
               </div>
@@ -167,7 +171,7 @@
               <div class="stat-icon-wrap bg-accent">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
               </div>
-              <div>
+              <div class="stat-content">
                 <p class="stat-number">4.9 ★ Rating</p>
                 <p class="stat-label">Panchkula Pet Parents</p>
               </div>

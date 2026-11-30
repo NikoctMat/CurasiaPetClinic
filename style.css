@@ -537,47 +537,25 @@ button, input, select, textarea {
 }
 
 /* ------------------------------------------------------------
-   HERO SECTION (PREMIUM SAAS CENTERED LAYOUT)
+   HERO SECTION (SIDE-BY-SIDE RESPONSIVE GRID)
    ------------------------------------------------------------ */
 .hero-section {
-  padding-top: 3.5rem;
-  padding-bottom: 5rem;
-  position: relative;
-  overflow: hidden;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
 }
 
-.hero-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1000px;
-  max-width: 95vw;
-  height: 520px;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(33, 141, 144, 0.12) 0%, rgba(31, 57, 141, 0.05) 50%, transparent 75%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero-centered-container {
-  display: flex;
-  flex-direction: column;
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
   align-items: center;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  max-width: 1040px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.hero-content-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 960px;
-  width: 100%;
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    padding-top: 1.5rem;
+  }
 }
 
 .hero-pill {
@@ -586,12 +564,12 @@ button, input, select, textarea {
   gap: 0.5rem;
   background-color: #FFFFFF;
   border: 1px solid var(--border-soft);
-  padding: 0.38rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.84rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--teal);
-  box-shadow: 0 2px 8px rgba(31, 57, 141, 0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
 .pill-dot {
@@ -602,14 +580,24 @@ button, input, select, textarea {
   box-shadow: 0 0 0 3px rgba(31, 57, 141, 0.15);
 }
 
-.hero-headline-saas {
-  margin-top: 1.35rem;
-  font-size: clamp(3.2rem, 7vw, 5.4rem);
+.hero-headline {
+  margin-top: 1.25rem;
+  font-size: 2.75rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: var(--dark);
-  max-width: 900px;
+}
+
+@media (min-width: 640px) {
+  .hero-headline {
+    font-size: 3.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-headline {
+    font-size: 4.2rem;
+  }
 }
 
 .hero-gradient-text {
@@ -619,29 +607,26 @@ button, input, select, textarea {
   display: inline-block;
 }
 
-.hero-cta-center {
-  margin-top: 2.25rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1.15rem;
+.hero-description {
+  margin-top: 1.2rem;
+  max-width: 32rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-muted);
 }
 
-.hero-btn-glow {
-  box-shadow: 0 10px 28px -4px rgba(31, 57, 141, 0.38), 0 0 0 1px rgba(31, 57, 141, 0.1);
-  padding: 0.95rem 2.2rem;
-  font-size: 1.02rem;
-  border-radius: 12px;
+.hero-cta-group {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.hero-trust-center {
-  margin-top: 2.25rem;
+.hero-trust-row {
+  margin-top: 2.5rem;
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 1.75rem;
+  gap: 1.5rem;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -670,20 +655,17 @@ button, input, select, textarea {
   height: 12px;
 }
 
-/* Center Below: Visual & Dog Portrait */
-.hero-visual-center {
+/* Magnetic Pet Portrait Card */
+.hero-visual-wrap {
   display: flex;
   justify-content: center;
-  align-items: center;
-  margin-top: 3.5rem;
-  width: 100%;
 }
 
-.magnetic-card-saas {
+.magnetic-card {
   position: relative;
   width: 100%;
-  max-width: 580px;
-  height: 380px;
+  max-width: 480px;
+  height: 440px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -692,35 +674,35 @@ button, input, select, textarea {
 
 .card-glow {
   position: absolute;
-  width: 420px;
-  height: 420px;
+  width: 320px;
+  height: 320px;
   background: radial-gradient(circle, rgba(33, 141, 144, 0.22) 0%, rgba(244, 248, 250, 0) 70%);
   border-radius: 50%;
   z-index: 1;
   pointer-events: none;
 }
 
-.card-photo-saas {
+.card-photo-container {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  height: 360px;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 25px 60px -15px rgba(31, 57, 141, 0.2), 0 0 0 1px rgba(31, 57, 141, 0.08);
-  border: 4px solid #FFFFFF;
+  height: 100%;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.card-photo-saas img {
+.hero-masked-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center;
+  border-radius: var(--radius-xl);
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 16px 38px rgba(31, 57, 141, 0.12);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  mask-image: radial-gradient(ellipse 90% 92% at 50% 50%, #000 68%, transparent 98%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 92% at 50% 50%, #000 68%, transparent 98%);
 }
 
 .floating-stat {
@@ -739,12 +721,12 @@ button, input, select, textarea {
 
 .stat-1 {
   bottom: 25px;
-  left: -20px;
+  left: -15px;
 }
 
 .stat-2 {
   top: 30px;
-  right: -20px;
+  right: -15px;
   animation-delay: 2s;
 }
 
@@ -759,11 +741,8 @@ button, input, select, textarea {
     top: 12px;
     padding: 0.5rem 0.75rem;
   }
-  .magnetic-card-saas {
-    height: 300px;
-  }
-  .card-photo-saas {
-    height: 280px;
+  .magnetic-card {
+    height: 340px;
   }
 }
 
@@ -773,13 +752,12 @@ button, input, select, textarea {
 }
 
 .stat-icon-wrap {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
 .stat-icon-wrap.bg-green {
@@ -793,8 +771,8 @@ button, input, select, textarea {
 }
 
 .stat-icon-wrap svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .stat-number {
