@@ -341,7 +341,9 @@ button, input, select, textarea {
 }
 
 .navbar-header.nav-hidden {
-  transform: translateY(-115%) !important;
+  transform: translateY(-120%) !important;
+  box-shadow: none !important;
+  pointer-events: none;
 }
 
 .nav-container {
@@ -2389,6 +2391,57 @@ button, input, select, textarea {
   text-align: center;
 }
 
+/* Mobile Responsive Modal & Form */
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 0.65rem;
+  }
+  .modal-box {
+    max-height: 92vh;
+    border-radius: 16px;
+    margin: 0;
+  }
+  .modal-header {
+    padding: 1rem 1.15rem 0.75rem;
+  }
+  .modal-title {
+    font-size: 1.15rem;
+  }
+  .modal-subtitle {
+    font-size: 0.8rem;
+  }
+  .modal-body {
+    padding: 0.85rem 1.15rem 1.25rem;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .col-half {
+    width: 100%;
+    flex: none;
+  }
+  .form-group {
+    margin-bottom: 0.85rem;
+  }
+  .form-group label {
+    font-size: 0.82rem;
+    margin-bottom: 0.25rem;
+  }
+  .form-control {
+    font-size: 16px; /* Prevents auto zoom-in on iOS Safari / Android Chrome */
+    padding: 0.6rem 0.8rem;
+    min-height: 42px;
+  }
+  .modal-footer {
+    margin-top: 1rem;
+  }
+  .modal-footer .btn {
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+}
+
 /* Success Screen inside Modal */
 .success-box {
   text-align: center;
@@ -2504,14 +2557,14 @@ button, input, select, textarea {
     left: 0;
     right: 0;
     z-index: 94;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border-soft);
-    box-shadow: 0 -4px 22px rgba(23, 23, 23, 0.08);
-    padding: 0.65rem 0.75rem;
-    transform: translateY(110%);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border-top: 1px solid rgba(31, 57, 141, 0.08);
+    box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.06);
+    padding: 0.35rem 0.85rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    transform: translateY(120%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
   }
 
@@ -2522,75 +2575,35 @@ button, input, select, textarea {
 }
 
 .bottom-strip-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.strip-info {
-  display: none;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-@media (min-width: 640px) {
-  .strip-info {
-    display: inline-flex;
-  }
-}
-
-.strip-pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #10B981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: pulseGreen 1.8s infinite;
-  flex-shrink: 0;
-}
-
-.strip-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
   width: 100%;
-  justify-content: flex-end;
-}
-
-@media (max-width: 640px) {
-  .strip-actions {
-    justify-content: stretch;
-  }
-  .strip-actions .btn {
-    flex: 1;
-    padding: 0.65rem 0.8rem;
-    font-size: 0.9rem;
-  }
-}
-
-.btn-emergency-outline {
-  background-color: #FFFFFF;
-  color: var(--red-emergency);
-  border: 1.5px solid var(--red-emergency);
-  border-radius: 10px;
-  font-size: 0.88rem;
-  padding: 0.58rem 1.1rem;
-  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.06);
-}
-
-.btn-emergency-outline:hover {
-  background-color: var(--red-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.15);
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-strip-book {
-  border-radius: 10px;
-  font-size: 0.88rem;
-  padding: 0.58rem 1.35rem;
+  width: 100%;
+  height: 38px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, #294cb3 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(31, 57, 141, 0.22);
+  letter-spacing: 0.2px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-strip-book:active {
+  transform: scale(0.98);
 }
 
 /* ------------------------------------------------------------
@@ -2608,18 +2621,19 @@ button, input, select, textarea {
   transition: bottom 0.3s ease;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .floating-hub {
-    bottom: 76px;
-    right: 16px;
+    bottom: 56px;
+    right: 14px;
     gap: 8px;
   }
   .float-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
   }
-  .float-call {
-    display: none; /* Accessible in the bottom strip */
+  .float-btn svg {
+    width: 20px;
+    height: 20px;
   }
 }
 

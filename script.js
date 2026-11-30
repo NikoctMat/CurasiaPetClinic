@@ -27,7 +27,7 @@ function initNavbar() {
     const currentScrollY = window.scrollY;
 
     // Sticky shadow class
-    if (currentScrollY > 20) {
+    if (currentScrollY > 15) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
@@ -36,24 +36,24 @@ function initNavbar() {
 
     // Don't auto-hide navbar while mobile drawer menu is open
     if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+      navbar.classList.remove('nav-hidden');
       return;
     }
 
     // At the very top of page (hero start)
-    if (currentScrollY <= 80) {
+    if (currentScrollY <= 40) {
       navbar.classList.remove('nav-hidden');
       if (bottomStrip) bottomStrip.classList.remove('visible');
     } else {
       const scrollDiff = currentScrollY - lastScrollY;
 
-      // Check direction with 4px threshold
-      if (scrollDiff > 4) {
+      if (scrollDiff > 2) {
         // SCROLLING DOWN:
         // 1. Hide top navbar above the view area
         navbar.classList.add('nav-hidden');
         // 2. Bring back bottom strip
         if (bottomStrip) bottomStrip.classList.add('visible');
-      } else if (scrollDiff < -4) {
+      } else if (scrollDiff < -2) {
         // SCROLLING UP:
         // 1. Bring back top navbar
         navbar.classList.remove('nav-hidden');
@@ -67,11 +67,11 @@ function initNavbar() {
     // "when we are not scrolling hide both"
     clearTimeout(scrollIdleTimer);
     scrollIdleTimer = setTimeout(() => {
-      if (window.scrollY > 80 && !(mobileDrawer && mobileDrawer.classList.contains('open'))) {
+      if (window.scrollY > 40 && !(mobileDrawer && mobileDrawer.classList.contains('open'))) {
         navbar.classList.add('nav-hidden');
         if (bottomStrip) bottomStrip.classList.remove('visible');
       }
-    }, 1800);
+    }, 1200);
   }, { passive: true });
 
   // Mobile menu toggle
