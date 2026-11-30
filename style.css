@@ -8,6 +8,8 @@
 :root {
   --bg-canvas: #F4F8FA;
   --bg-surface: #FFFFFF;
+  --primary: #1F398D;
+  --primary-hover: #162C72;
   --curasia-blue: #1F398D;
   --curasia-blue-hover: #162C72;
   --curasia-teal: #218D90;
@@ -2610,20 +2612,26 @@ textarea.form-control::-webkit-scrollbar {
   font-size: 0.9rem;
   font-weight: 600;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--primary) 0%, #294cb3 100%);
-  color: #FFFFFF;
+  background: linear-gradient(145deg, #1F398D 0%, #152B72 100%) !important;
+  color: #FFFFFF !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: none;
-  box-shadow: 0 2px 8px rgba(31, 57, 141, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(31, 57, 141, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   letter-spacing: 0.2px;
-  transition: transform 0.15s ease, background-color 0.2s ease;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-strip-book:hover {
+  background: linear-gradient(145deg, #2747B0 0%, #1B3693 100%) !important;
+  box-shadow: 0 6px 18px rgba(31, 57, 141, 0.42);
 }
 
 .btn-strip-book:active {
   transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(31, 57, 141, 0.25);
 }
 
 /* ------------------------------------------------------------
